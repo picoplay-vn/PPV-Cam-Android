@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.62"
+        android:scaleY="0.62"
+        android:translateX="20.52"
+        android:translateY="20.52">
+        <!-- Thân máy ảnh -->
+        <path
+            android:fillColor="#1A202C"
+            android:strokeColor="#38FFFFFF"
+            android:strokeWidth="2.4"
+            android:pathData="M24,30 h60 a11,11 0 0 1 11,11 v36 a11,11 0 0 1 -11,11 h-60 a11,11 0 0 1 -11,-11 v-36 a11,11 0 0 1 11,-11 z" />
+        <!-- Cụm ngắm phía trên -->
+        <path
+            android:fillColor="#263042"
+            android:strokeColor="#30FFFFFF"
+            android:strokeWidth="2"
+            android:pathData="M37,30 L43,21 H65 L71,30 Z" />
+        <!-- Ống kính ngoài -->
+        <path
+            android:fillColor="#0B0D12"
+            android:strokeColor="#21C2C8"
+            android:strokeWidth="4.2"
+            android:pathData="M54,39 A19,19 0 1,0 54,77 A19,19 0 1,0 54,39 Z" />
+        <!-- Ống kính trong -->
+        <path
+            android:fillColor="#18202C"
+            android:strokeColor="#38FFFFFF"
+            android:strokeWidth="1.8"
+            android:pathData="M54,48 A10,10 0 1,0 54,68 A10,10 0 1,0 54,48 Z" />
+        <!-- Điểm phản sáng ống kính -->
+        <path
+            android:fillColor="#B8FFFFFF"
+            android:pathData="M50,51 A2.8,2.8 0 1,0 50,56.6 A2.8,2.8 0 1,0 50,51 Z" />
+        <!-- Đèn flash cam-đỏ -->
+        <path
+            android:fillColor="#FF7A30"
+            android:pathData="M81,38 A3.8,3.8 0 1,0 81,45.6 A3.8,3.8 0 1,0 81,38 Z" />
+    </group>
+</vector>

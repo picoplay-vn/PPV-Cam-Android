@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Android native build artifacts
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/*.jks
+release-output/
+

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path name="daily_gallery" path="ppv_daily_gallery/" />
+    <cache-path name="temp_photos" path="ppv_temp/" />
+</paths>
