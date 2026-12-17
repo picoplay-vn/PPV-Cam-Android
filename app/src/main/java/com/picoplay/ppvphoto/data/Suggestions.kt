@@ -96,17 +96,6 @@ object Suggestions {
         )
     )
 
-    val PROJECT_SUGGESTIONS: List<String> = listOf(
-        "SEV656",
-        "SEV657",
-        "SEV656,657",
-        "VRL562",
-        "SEV655",
-        "SEV658",
-        "SEV659",
-        "SEV660"
-    )
-
     private val TEAM_AUTO_STAGE: Map<String, String> = mapOf(
         "nhuan" to "Forklift"
     )

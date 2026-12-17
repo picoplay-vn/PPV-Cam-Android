@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -94,7 +93,7 @@ fun BigEditOverlay(
         mutableIntStateOf(initial)
     }
 
-    val hasSuggestions = activeField == FieldKey.PROJECT || activeField == FieldKey.STAGE
+    val hasSuggestions = activeField == FieldKey.STAGE
     val placeholder = when (activeField) {
         FieldKey.ITEM -> strings.phItem
         FieldKey.PROJECT -> strings.phProject
@@ -103,7 +102,7 @@ fun BigEditOverlay(
     }
 
     LaunchedEffect(activeField) {
-        if (activeField == FieldKey.ITEM || activeField == FieldKey.TEAM) {
+        if (activeField != FieldKey.STAGE) {
             delay(40)
             runCatching {
                 focusRequester.requestFocus()
@@ -130,7 +129,7 @@ fun BigEditOverlay(
         Column(
             modifier = Modifier
                 .align(Alignment.TopCenter)
-                .padding(top = 64.dp, start = 18.dp, end = 18.dp)
+                .padding(top = 64.dp, start = 16.dp, end = 16.dp)
                 .fillMaxWidth()
                 .clickable(
                     indication = null,
@@ -139,16 +138,38 @@ fun BigEditOverlay(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            // Ô nhập lớn có màu nền gradient khớp với ô nhỏ
-            Box(
+            // Ô nhập lớn có sẵn nút X (đỏ solid) bên trái và nút OK (xanh lá solid) bên phải
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(20.dp))
                     .background(FieldColors.brushFor(activeField))
                     .border(1.dp, Color.White.copy(alpha = 0.22f), RoundedCornerShape(20.dp))
-                    .padding(horizontal = 48.dp, vertical = 16.dp),
-                contentAlignment = Alignment.Center
+                    .padding(6.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
+                // Nút X màu đỏ nền solid (Huỷ)
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(Color(0xFFDC2626))
+                        .border(1.dp, Color.White.copy(alpha = 0.28f), RoundedCornerShape(14.dp))
+                        .clickable {
+                            focusManager.clearFocus()
+                            keyboardController?.hide()
+                            onCancel()
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "✕",
+                        color = Color.White,
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                }
+
                 BasicTextField(
                     value = value,
                     onValueChange = { next ->
@@ -158,7 +179,7 @@ fun BigEditOverlay(
                     cursorBrush = SolidColor(Color.White),
                     textStyle = TextStyle(
                         color = Color.White,
-                        fontSize = 24.sp,
+                        fontSize = 22.sp,
                         fontWeight = FontWeight.ExtraBold,
                         textAlign = TextAlign.Center
                     ),
@@ -171,15 +192,19 @@ fun BigEditOverlay(
                         }
                     ),
                     modifier = Modifier
-                        .fillMaxWidth()
+                        .weight(1f)
+                        .padding(horizontal = 8.dp)
                         .focusRequester(focusRequester),
                     decorationBox = { innerTextField ->
-                        Box(contentAlignment = Alignment.Center) {
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
                             if (value.isEmpty()) {
                                 Text(
                                     text = placeholder,
-                                    color = Color.White.copy(alpha = 0.8f),
-                                    fontSize = 22.sp,
+                                    color = Color.White.copy(alpha = 0.82f),
+                                    fontSize = 21.sp,
                                     fontWeight = FontWeight.Bold,
                                     fontStyle = FontStyle.Italic,
                                     textAlign = TextAlign.Center
@@ -190,34 +215,33 @@ fun BigEditOverlay(
                     }
                 )
 
-                if (value.isNotEmpty()) {
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.CenterEnd)
-                            .padding(end = 0.dp)
-                            .size(34.dp)
-                            .clip(CircleShape)
-                            .background(Color.Black.copy(alpha = 0.35f))
-                            .clickable {
-                                onChange("")
-                                if (activeField == FieldKey.STAGE) stageView = -1
-                            },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "✕",
-                            color = Color.White,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.ExtraBold
-                        )
-                    }
+                // Nút OK màu xanh nền solid (Đồng ý)
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(Color(0xFF16A34A))
+                        .border(1.dp, Color.White.copy(alpha = 0.28f), RoundedCornerShape(14.dp))
+                        .clickable {
+                            focusManager.clearFocus()
+                            keyboardController?.hide()
+                            onConfirm()
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "OK",
+                        color = Color.White,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
                 }
             }
 
-            // Danh sách chip gợi ý lớn (>= 44dp)
+            // Danh sách chip gợi ý 2 cấp riêng cho Công đoạn (Stage)
             if (hasSuggestions) {
                 val activeStageNode =
-                    if (activeField == FieldKey.STAGE && stageView in Suggestions.STAGE_TREE.indices) {
+                    if (stageView in Suggestions.STAGE_TREE.indices) {
                         Suggestions.STAGE_TREE[stageView]
                     } else {
                         null
@@ -234,11 +258,7 @@ fun BigEditOverlay(
                         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        if (activeField == FieldKey.PROJECT) {
-                            Suggestions.PROJECT_SUGGESTIONS.forEach { proj ->
-                                SuggestChip(label = proj) { onChange(proj) }
-                            }
-                        } else if (activeField == FieldKey.STAGE && activeStageNode == null) {
+                        if (activeStageNode == null) {
                             Suggestions.STAGE_TREE.forEachIndexed { idx, node ->
                                 val label = Suggestions.stageText(node.name, lang)
                                 SuggestChip(label = label) {
@@ -246,8 +266,7 @@ fun BigEditOverlay(
                                     stageView = idx
                                 }
                             }
-                        } else if (activeField == FieldKey.STAGE && activeStageNode != null) {
-                            // Chip quay lại màu cam nổi bật
+                        } else {
                             SuggestBackChip(
                                 label = "‹ ${Suggestions.stageText(activeStageNode.name, lang)}"
                             ) {
@@ -263,50 +282,6 @@ fun BigEditOverlay(
                         }
                     }
                 }
-
-                // Dòng gợi ý đỏ / chữ vàng nổi bật
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(Color(0xFFC62828))
-                        .border(1.5.dp, Color(0x8CFFD84D), RoundedCornerShape(12.dp))
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
-                ) {
-                    Text(
-                        text = strings.bigEditHint,
-                        color = Color(0xFFFFD84D),
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            }
-
-            // Hai nút Huỷ / Đồng ý
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally)
-            ) {
-                OverlayActionButton(
-                    text = "✕ ${strings.cancelLabel}",
-                    background = Color(0x9E461414),
-                    modifier = Modifier.weight(1f),
-                    onClick = {
-                        focusManager.clearFocus()
-                        keyboardController?.hide()
-                        onCancel()
-                    }
-                )
-                OverlayActionButton(
-                    text = "✓ ${strings.confirmLabel}",
-                    background = Color(0xA6145A37),
-                    modifier = Modifier.weight(1f),
-                    onClick = {
-                        focusManager.clearFocus()
-                        keyboardController?.hide()
-                        onConfirm()
-                    }
-                )
             }
         }
     }
