@@ -39,9 +39,9 @@ jobs:
 
       - name: Bundle Pico Play logo into APK assets (offline-ready)
         run: |
-          mkdir -p android/app/src/main/assets
+          mkdir -p app/src/main/assets
           curl -fsSL --retry 3 "https://i.ibb.co/SwW8gKJK/Pico-Play-We-Create-Fun-Colour-White.png" \
-            -o android/app/src/main/assets/ppv_logo.png || true
+            -o app/src/main/assets/ppv_logo.png || true
 
       - name: Prepare Release Keystore
         env:
@@ -50,7 +50,7 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          KS_PATH="${{ github.workspace }}/android/release.jks"
+          KS_PATH="${{ github.workspace }}/release.jks"
           if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
             echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KS_PATH"
             echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
@@ -93,13 +93,12 @@ jobs:
           echo "APP_VERSION_CODE=${{ github.run_number }}" >> "$GITHUB_ENV"
 
       - name: Build Signed Release APK
-        working-directory: android
         run: gradle assembleRelease --no-daemon
 
       - name: Rename APK for Release
         run: |
           mkdir -p release-output
-          cp android/app/build/outputs/apk/release/app-release.apk \
+          cp app/build/outputs/apk/release/app-release.apk \
             "release-output/PPV-Photo-${{ steps.version.outputs.release_tag }}.apk"
           ls -lh release-output/
 

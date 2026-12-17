@@ -1,6 +1,0 @@
-{
-  "name": "PPV - Progress Photo",
-  "description": "Ứng dụng PWA chụp ảnh tiến độ công trình và xưởng sản xuất, tự động đóng dấu thông tin dự án và logo, tối ưu cho iOS và Android.",
-  "requestFramePermissions": ["camera"],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

@@ -10,7 +10,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.net.Uri
-import androidx.exifinterface.exifinterface.ExifInterface
+import androidx.exifinterface.media.ExifInterface
 import com.picoplay.ppvphoto.data.Suggestions
 import com.picoplay.ppvphoto.model.OverlayFields
 import kotlinx.coroutines.Dispatchers
